@@ -10,18 +10,24 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-  return prompt("rock, paper or scissors?");
+  document.querySelector("#rock").addEventListener("click", () => {
+    playRound("rock");
+  });
+
+  document.querySelector("#paper").addEventListener("click", () => {
+    playRound("paper");
+  });
+
+  document.querySelector("#scissors").addEventListener("click", () => {
+    playRound("scissors");
+  });
 }
 
-let selectionComputer = getComputerChoice();
-let selectionHuman = getHumanChoice().toLowerCase();
 let scoreComputer = 0;
 let scoreHuman = 0;
 
 function compareChoice(computer, human) {
-  console.log("Computer:", computer);
-  console.log("Human:", human);
-
+  
   if (computer === human)
     return "It's a tie, please play again";
   else if (
@@ -37,23 +43,50 @@ function compareChoice(computer, human) {
     return "The computer wins";
   }
 }
-function playRound() {
+function addResult(res) {
+  const divResult = document.querySelector(".results");
+  const newP = document.createElement("p");
+  newP.textContent = res;
+  divResult.append(newP);
+}
+function playRound(human) {
   let computer = getComputerChoice();
-  let human = getHumanChoice();
-  console.log(compareChoice(computer, human));
+  const result = compareChoice(computer, human);
+  addResult(result);
+  addResult("Human choice "+ human + " & therefore the score:"+ scoreHuman );
+  addResult("Computer choice " + computer + " & therefore the score:"+ scoreComputer);
+  finishGame(scoreComputer, scoreHuman);
+}
+function deleteScore() {
+  document.querySelector("#delete").addEventListener("click", () => {
+    scoreComputer = 0;
+    scoreHuman = 0;
+
+    const divResult = document.querySelector(".results");
+    const h2 = document.querySelector("h2");
+    divResult.textContent = "";
+    h2.textContent = "";
+
+    addResult("Scores reset");
+  });
+}
+function addToH2 (entry) {
+const h2Spot= document.querySelector("h2");
+h2Spot.textContent = entry;
+  h2Spot.append();
 }
 
-function entireGame() {
- for(let round = 1; round <= 5; round ++) {
-  playRound();
- }
-  if (scoreComputer<scoreHuman)
-    return ("The player wins the entire game");
-  else if (scoreComputer === scoreHuman) {
-    return ("The game is a tie")
+function finishGame(scoreComputer, scoreHuman) {
+  if(scoreComputer == 5) {
+    addToH2("The computer wins the game")
   }
-  else
-    return ("The computer wins the entire game");
+  else if (scoreHuman == 5) {
+    addToH2("You win the game")
+  }
 }
 
-console.log(entireGame());
+getHumanChoice();
+
+deleteScore();
+
+
